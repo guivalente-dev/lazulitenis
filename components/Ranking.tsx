@@ -10,8 +10,8 @@ type Key = "rank" | "name" | "points" | "games" | "wins" | "losses" | "wo" | "se
 const COLUMNS: { key: Key; label: string; short?: string; text?: boolean; cls?: string }[] = [
   { key: "rank", label: "Posição", short: "Pos", cls: "c-pos" },
   { key: "name", label: "Jogador", text: true, cls: "c-name" },
-  { key: "points", label: "Pontos", short: "Pts" },
-  { key: "games", label: "Total Jogos", short: "Jogos" },
+  { key: "points", label: "Pontos", short: "P" },
+  { key: "games", label: "Total Jogos", short: "J" },
   { key: "wins", label: "Vitórias", short: "V" },
   { key: "losses", label: "Derrotas", short: "D" },
   { key: "wo", label: "WO" },

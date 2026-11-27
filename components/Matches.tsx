@@ -23,11 +23,11 @@ type Line = {
 
 const COLUMNS: { key: Key; label: string; short?: string; text?: boolean; cls?: string }[] = [
   { key: "date", label: "Data", cls: "c-date" },
-  { key: "wres", label: "Resultado", short: "Pts", cls: "c-res" },
+  { key: "wres", label: "Resultado", short: "P", cls: "c-res" },
   { key: "winner", label: "Vencedor", text: true },
   { key: "score", label: "Parciais", short: "Placar" },
   { key: "loser", label: "Perdedor", text: true },
-  { key: "lres", label: "Resultado", short: "Pts", cls: "c-res" },
+  { key: "lres", label: "Resultado", short: "P", cls: "c-res" },
 ];
 
 function sortValue(l: Line, key: Key): number | string {
