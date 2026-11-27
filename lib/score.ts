@@ -85,3 +85,29 @@ export function countSets(score: string): { won: number; lost: number } {
   }
   return { won, lost };
 }
+
+/**
+ * Games ganhos pelo vencedor (w) e pelo perdedor (l) para o Saldo de Games, a partir do placar
+ * normalizado (vencedor primeiro). O super tiebreak (último set de uma partida de 3+ sets, com 10 ou
+ * mais pontos, ex.: 10x6) vale como 1 game para quem ganhou e 0 para quem perdeu.
+ */
+export function matchGames(score: string): { w: number; l: number } {
+  const sets = score
+    .trim()
+    .split(/\s+/)
+    .map((s) => s.split("x").map(Number))
+    .filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b));
+  let w = 0;
+  let l = 0;
+  sets.forEach(([a, b], i) => {
+    const superTiebreak = sets.length >= 3 && i === sets.length - 1 && Math.max(a, b) >= 10;
+    if (superTiebreak) {
+      if (a > b) w++;
+      else l++;
+    } else {
+      w += a;
+      l += b;
+    }
+  });
+  return { w, l };
+}

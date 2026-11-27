@@ -5,7 +5,7 @@ import { compareText, type Row } from "@/lib/stats";
 import { formatDate } from "@/lib/format";
 import { formatScore } from "@/lib/score";
 
-type Key = "rank" | "name" | "points" | "games" | "wins" | "losses" | "wo" | "sets" | "pct" | "form";
+type Key = "rank" | "name" | "points" | "games" | "wins" | "losses" | "wo" | "sets" | "sg" | "pct" | "form";
 
 const COLUMNS: { key: Key; label: string; short?: string; text?: boolean; cls?: string }[] = [
   { key: "rank", label: "Posição", short: "Pos", cls: "c-pos" },
@@ -15,12 +15,16 @@ const COLUMNS: { key: Key; label: string; short?: string; text?: boolean; cls?: 
   { key: "wins", label: "Vitórias", short: "V" },
   { key: "losses", label: "Derrotas", short: "D" },
   { key: "wo", label: "WO" },
-  { key: "sets", label: "Sets Ganhos", short: "Sets" },
+  { key: "sets", label: "Saldo de Sets", short: "SS" },
+  { key: "sg", label: "Saldo de Games", short: "SG" },
   { key: "pct", label: "Aprov. Vitórias", short: "%" },
   { key: "form", label: "Últ. 5 Jogos", short: "Últ. 5", cls: "c-form" },
 ];
 
 const POSITIONS_HIGHLIGHT = 8;
+
+/** +3, −2 ou 0 */
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 
 function value(r: Row, key: Key): number | string {
   switch (key) {
@@ -104,7 +108,8 @@ export default function Ranking({
                 <td className="num">{r.wins}</td>
                 <td className="num">{r.losses}</td>
                 <td className="num">{r.wo}</td>
-                <td className="num">{r.sets}</td>
+                <td className="num">{signed(r.sets)}</td>
+                <td className="num">{signed(r.sg)}</td>
                 <td className="num">{r.pct === null ? "—" : `${Math.round(r.pct * 100)}%`}</td>
                 <td className="c-form">
                   <span className="dots">
