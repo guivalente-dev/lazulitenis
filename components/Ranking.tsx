@@ -23,8 +23,6 @@ const COLUMNS: { key: Key; label: string; short?: string; text?: boolean; cls?: 
 
 const POSITIONS_HIGHLIGHT = 8;
 
-/** +3, −2 ou 0 */
-const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 
 function value(r: Row, key: Key): number | string {
   switch (key) {
@@ -108,8 +106,8 @@ export default function Ranking({
                 <td className="num">{r.wins}</td>
                 <td className="num">{r.losses}</td>
                 <td className="num">{r.wo}</td>
-                <td className="num">{signed(r.sets)}</td>
-                <td className="num">{signed(r.sg)}</td>
+                <td className="num">{r.sets}</td>
+                <td className="num">{r.sg}</td>
                 <td className="num">{r.pct === null ? "—" : `${Math.round(r.pct * 100)}%`}</td>
                 <td className="c-form">
                   <span className="dots">
